@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canlılarda Sindirim Sistemleri - 3D Anatomik Atlas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <header>
+        <a class="menu-back" id="btnOverview">← Ana menü</a>
+        <nav class="species-nav" id="speciesNav">
+            <button class="species-btn active" data-species="kus">Kuşta Sindirim (Maviş)</button>
+            <button class="species-btn" data-species="inek">İnekte Sindirim</button>
+            <button class="species-btn" data-species="insan">İnsanda Sindirim</button>
+            <button class="species-btn" data-species="kopek">Köpekte Sindirim</button>
+        </nav>
+    </header>
+
+    <!-- Ana Menü Ekranı -->
+    <section class="overview-section" id="overviewSection">
+        <div class="overview-hero">
+            <div>
+                <span class="overview-kicker">3D ANATOMİ ATLASI</span>
+                <h1>Canlılarda <span>Sindirim Sistemleri</span></h1>
+            </div>
+            <p>Keşfetmek istediğin canlıyı seçerek anatomik yapıları ve sindirim organlarını 3 boyutlu incele.</p>
+        </div>
+
+        <div class="overview-grid">
+            <button class="overview-card" data-target="kus" type="button">
+                <span class="card-index">01</span>
+                <span class="card-species">Kanatlı Omurgalı</span>
+                <h2>Kuşta Sindirim</h2>
+                <p>Maviş modeli: kursak, bezli mide, taşlık, bağırsaklar ve kloak.</p>
+                <span class="card-action">3D Modeli İncele <b>→</b></span>
+            </button>
+            <button class="overview-card" data-target="inek" type="button">
+                <span class="card-index">02</span>
+                <span class="card-species">Gevişgetiren Memeli</span>
+                <h2>İnekte Sindirim</h2>
+                <p>Dört bölmeli mide ve karmaşık rumen bağırsak sistemi.</p>
+                <span class="card-action">3D Modeli İncele <b>→</b></span>
+            </button>
+            <button class="overview-card" data-target="insan" type="button">
+                <span class="card-index">03</span>
+                <span class="card-species">Hepçil Memeli</span>
+                <h2>İnsanda Sindirim</h2>
+                <p>Tek bölmeli mide, ince ve kalın bağırsak anatomisi.</p>
+                <span class="card-action">3D Modeli İncele <b>→</b></span>
+            </button>
+            <button class="overview-card" data-target="kopek" type="button">
+                <span class="card-index">04</span>
+                <span class="card-species">Etçil Memeli</span>
+                <h2>Köpekte Sindirim</h2>
+                <p>Yemek borusu, güçlü asidik mide ve kısa bağırsak kanalı.</p>
+                <span class="card-action">3D Modeli İncele <b>→</b></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Detay ve 3D Sahne Ekranı -->
+    <main id="detailSection">
+        <div class="content-left">
+            <div class="category-tag" id="categoryTag">KANATLI OMURGALI</div>
+            <h1 id="mainTitle">Kuşta <span>Sindirim</span></h1>
+
+            <div class="cards-grid" id="cardsGrid"></div>
+
+            <div class="comparison-box">
+                <h4>Diğer canlılardan farkı</h4>
+                <p id="comparisonText"></p>
+            </div>
+        </div>
+
+        <div class="visual-stage" id="visualStage">
+            <div class="model-badge" id="modelBadge">Mavis &lt;3</div>
+            <canvas id="canvas3d"></canvas>
+            <div id="labelsLayer"></div>
+
+            <div class="stage-footer">
+                <div class="organ-detail-banner">
+                    <h5 id="organTitle">Taşlık</h5>
+                    <p id="organDesc">Güçlü kas kasılmaları ve yutulan minik taşlarla besinleri ezer.</p>
+                </div>
+                <div class="controls-hint">
+                    <span>🖱️ Sol Tık: 360° Döndür</span>
+                    <span>🔍 Tekerlek: Yakınlaş / Uzaklaş</span>
+                    <span>👆 Organa veya Etikete Tıkla</span>
+                    <button id="btnResetCam">Sıfırla</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="three.min.js"></script>
+    <script src="OrbitControls.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
